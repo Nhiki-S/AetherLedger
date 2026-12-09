@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherLedger | Enterprise Service Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="brand">AETHER<span>LEDGER</span></div>
+    <div id="userInfo"></div>
+    <button id="logoutButton" onclick="logout()" hidden>
+        Sign out
+    </button>
+</header>
+
+<div id="notification" hidden></div>
+
+<section id="authSection" class="auth-container">
+
+    <div class="auth-card">
+        <div class="eyebrow">ENTERPRISE WORKSPACE</div>
+        <h1>Welcome to AetherLedger</h1>
+        <p>Manage, track and resolve service requests.</p>
+
+        <form id="loginForm">
+            <h2>Sign in</h2>
+
+            <label>Email</label>
+            <input id="loginEmail" type="email" required>
+
+            <label>Password</label>
+            <input id="loginPassword" type="password" required>
+
+            <button type="submit">Sign in</button>
+
+            <p>
+                New user?
+                <a href="#" onclick="toggleAuth(true); return false;">
+                    Create account
+                </a>
+            </p>
+        </form>
+
+        <form id="registerForm" hidden>
+            <h2>Create account</h2>
+
+            <label>Full name</label>
+            <input id="registerName" maxlength="100" required>
+
+            <label>Email</label>
+            <input id="registerEmail" type="email" required>
+
+            <label>Password</label>
+            <input id="registerPassword" type="password"
+                   minlength="8" maxlength="72" required>
+
+            <button type="submit">Register</button>
+
+            <p>
+                Already registered?
+                <a href="#" onclick="toggleAuth(false); return false;">
+                    Sign in
+                </a>
+            </p>
+        </form>
+    </div>
+
+</section>
+
+<main id="workspace" hidden>
+
+    <aside>
+        <div class="eyebrow">WORKSPACE</div>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button onclick="showPage('requests')">Service Requests</button>
+        <button onclick="showPage('create')">Create Request</button>
+
+        <div class="sidebar-footer">
+            AetherLedger v1.0
+            <small>Local Enterprise Platform</small>
+        </div>
+    </aside>
+
+    <div class="content">
+
+        <section id="dashboardPage">
+            <div class="eyebrow">OVERVIEW</div>
+            <h1>Service Operations Dashboard</h1>
+            <p>Monitor request activity and operational performance.</p>
+
+            <div class="stats" id="stats"></div>
+
+            <div class="panel">
+                <h2>Workflow Distribution</h2>
+                <div id="workflowChart"></div>
+            </div>
+
+            <div class="panel">
+                <h2>Recent Requests</h2>
+                <div id="recentRequests"></div>
+            </div>
+        </section>
+
+        <section id="requestsPage" hidden>
+
+            <div class="eyebrow">REQUEST MANAGEMENT</div>
+            <h1>Service Requests</h1>
+
+            <div class="filters">
+
+                <input id="search" placeholder="Search requests...">
+
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                    <option>OPEN</option>
+                    <option>IN_PROGRESS</option>
+                    <option>RESOLVED</option>
+                    <option>CLOSED</option>
+                </select>
+
+                <select id="priorityFilter">
+                    <option value="">All priorities</option>
+                    <option>LOW</option>
+                    <option>MEDIUM</option>
+                    <option>HIGH</option>
+                    <option>CRITICAL</option>
+                </select>
+
+                <button onclick="loadRequests()">Search</button>
+            </div>
+
+            <div class="panel" id="requestList"></div>
+
+        </section>
+
+        <section id="createPage" hidden>
+
+            <div class="eyebrow">NEW SERVICE REQUEST</div>
+            <h1>Create Request</h1>
+
+            <form id="createForm" class="panel">
+
+                <label>Request title</label>
+                <input id="requestTitle" maxlength="200" required>
+
+                <label>Description</label>
+                <textarea id="requestDescription"
+                          maxlength="2000" rows="6" required></textarea>
+
+                <label>Category</label>
+                <select id="requestCategory">
+                    <option>IT</option>
+                    <option>HR</option>
+                    <option>FINANCE</option>
+                    <option>OPERATIONS</option>
+                    <option>OTHER</option>
+                </select>
+
+                <label>Priority</label>
+                <select id="requestPriority">
+                    <option>LOW</option>
+                    <option selected>MEDIUM</option>
+                    <option>HIGH</option>
+                    <option>CRITICAL</option>
+                </select>
+
+                <button type="submit">Submit Request</button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+<dialog id="requestDialog">
+    <button class="close-button" onclick="document.getElementById('requestDialog').close()">
+        Close
+    </button>
+    <div id="requestDetails"></div>
+</dialog>
+
+<script src="app.js"></script>
+
+</body>
+</html>
